@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" preserveAspectRatio="none">
+  <defs>
+    <filter id="r" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035 0.6" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="7"/>
+    </filter>
+  </defs>
+  <g filter="url(#r)">
+    <!-- the main pass: a little taller at the start, thinning and lifting at the end -->
+    <path d="M10 22 C 70 14, 150 18, 230 13 S 360 12, 392 17 L 386 80 C 330 86, 250 82, 180 87 S 60 90, 6 84 C 2 62, 4 40, 10 22 Z" fill="#000" fill-opacity=".9"/>
+    <!-- a second, shorter pass over the middle, where a marker overlaps itself -->
+    <path d="M40 30 C 120 25, 230 27, 330 23 L 326 70 C 240 74, 130 72, 44 76 Z" fill="#000" fill-opacity=".35"/>
+    <!-- the ragged tail where the pen lifted -->
+    <path d="M384 18 C 396 30, 398 60, 388 80 L 378 79 C 386 60, 385 36, 376 18 Z" fill="#000" fill-opacity=".55"/>
+  </g>
+</svg>

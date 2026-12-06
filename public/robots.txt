@@ -1,0 +1,28 @@
+# rival.cx
+#
+# Content signals (contentsignals.org): how rival.cx may be used once it has been fetched.
+#   search=yes    may be indexed and shown in search results, with links and short excerpts.
+#   ai-input=yes  AI assistants may read it to answer a question right now (and should link back).
+#   ai-train=no   may not be used to train or fine-tune AI models.
+
+User-agent: Googlebot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+User-agent: Bingbot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+User-agent: Twitterbot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+User-agent: facebookexternalhit
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: https://rival.cx/sitemap.xml

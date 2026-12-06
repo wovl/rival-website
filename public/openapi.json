@@ -1,0 +1,684 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "rival public API",
+  "version": "1.0.0",
+  "summary": "Open, read-only endpoints about the rival Discord bot.",
+  "description": "Read-only data about the rival Discord bot. No key is needed: 30 requests a minute per address. An optional anonymous agent key (POST /agent/auth) raises that to 300 a minute per key; send it as `Authorization: Bearer <key>`. Changing a server's settings is not part of this API: that needs a person signed in on rival.cx with Discord and Manage Server permission (see https://rival.cx/auth.md).",
+  "contact": {
+   "name": "rival support",
+   "url": "https://discord.gg/rivalbot"
+  }
+ },
+ "externalDocs": {
+  "description": "Status & public API",
+  "url": "https://rival.cx/docs/status-api"
+ },
+ "servers": [
+  {
+   "url": "https://rival.cx"
+  }
+ ],
+ "paths": {
+  "/api/public/health": {
+   "get": {
+    "operationId": "getHealth",
+    "summary": "Whether the bot is up, and how fast each part answers",
+    "responses": {
+     "200": {
+      "description": "The bot answered.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Health"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "The bot did not answer.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "The site does not know where the bot is yet.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The agent key sent is not valid or has expired.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Over the per-minute limit (30 without a key, 300 with one).",
+      "headers": {
+       "Retry-After": {
+        "schema": {
+         "type": "integer"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {},
+     {
+      "agentKey": []
+     }
+    ]
+   }
+  },
+  "/api/public/stats": {
+   "get": {
+    "operationId": "getStats",
+    "summary": "Server and member counts, and the biggest servers rival is in",
+    "responses": {
+     "200": {
+      "description": "Counts read from Discord, at most 30 seconds old.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Stats"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Discord could not be reached.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The agent key sent is not valid or has expired.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Over the per-minute limit (30 without a key, 300 with one).",
+      "headers": {
+       "Retry-After": {
+        "schema": {
+         "type": "integer"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {},
+     {
+      "agentKey": []
+     }
+    ]
+   }
+  },
+  "/api/public/recap": {
+   "get": {
+    "operationId": "getRecap",
+    "summary": "rival's story so far: when it was made, servers by the day it joined, all-time totals, how many people have opened the recap, and its songs",
+    "responses": {
+     "200": {
+      "description": "Totals read from the bot, at most two minutes old. Nothing about any one person.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          },
+          "story": {
+           "type": "object",
+           "nullable": true,
+           "properties": {
+            "born": {
+             "type": "number",
+             "nullable": true,
+             "description": "When the bot account was made (ms)."
+            },
+            "servers": {
+             "type": "integer"
+            },
+            "members": {
+             "type": "integer"
+            },
+            "joins": {
+             "type": "array",
+             "description": "[day, servers joined that day] for the servers it is in today.",
+             "items": {
+              "type": "array",
+              "items": {}
+             }
+            },
+            "firstCommandAt": {
+             "type": "number",
+             "nullable": true
+            },
+            "people": {
+             "type": "integer",
+             "nullable": true
+            },
+            "commandsRun": {
+             "type": "integer",
+             "nullable": true
+            },
+            "busiestDay": {
+             "type": "object",
+             "nullable": true,
+             "properties": {
+              "day": {
+               "type": "string"
+              },
+              "commands": {
+               "type": "integer"
+              }
+             }
+            },
+            "topCommands": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "command": {
+                "type": "string"
+               },
+               "uses": {
+                "type": "integer"
+               }
+              }
+             }
+            },
+            "voiceSeconds": {
+             "type": "integer",
+             "nullable": true
+            },
+            "opened": {
+             "type": "object",
+             "nullable": true,
+             "description": "People who have opened the recap, one each, and when counting began (ms).",
+             "properties": {
+              "count": {
+               "type": "integer"
+              },
+              "since": {
+               "type": "number",
+               "nullable": true
+              }
+             }
+            }
+           }
+          },
+          "songs": {
+           "type": "array",
+           "description": "The songs that play behind the recap (30-second previews), in order.",
+           "items": {
+            "type": "object",
+            "properties": {
+             "title": {
+              "type": "string"
+             },
+             "artist": {
+              "type": "string"
+             },
+             "from": {
+              "type": "string"
+             },
+             "link": {
+              "type": "string",
+              "nullable": true
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "The bot could not be reached.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The agent key sent is not valid or has expired.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Over the per-minute limit (30 without a key, 300 with one).",
+      "headers": {
+       "Retry-After": {
+        "schema": {
+         "type": "integer"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {},
+     {
+      "agentKey": []
+     }
+    ]
+   }
+  },
+  "/agent/auth": {
+   "get": {
+    "operationId": "describeAgentRegistration",
+    "summary": "How agent registration works",
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "The registration endpoint, method, how to use a key, and the limits.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "operationId": "registerAgent",
+    "summary": "Get an anonymous agent key",
+    "description": "No account, email or approval. Any request body is ignored and nothing is stored. At most 5 new keys an hour per address. Keys last 90 days.",
+    "security": [],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "A new key.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AgentKey"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many new keys from this address in the last hour.",
+      "headers": {
+       "Retry-After": {
+        "schema": {
+         "type": "integer"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "string"
+          },
+          "error_description": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Keys cannot be issued right now; the API still works without one.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "string"
+          },
+          "error_description": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Service": {
+    "type": "object",
+    "required": [
+     "ok"
+    ],
+    "properties": {
+     "ok": {
+      "type": "boolean"
+     },
+     "ms": {
+      "type": "number",
+      "description": "How long the check took, in milliseconds."
+     }
+    },
+    "additionalProperties": true
+   },
+   "Health": {
+    "type": "object",
+    "required": [
+     "ok"
+    ],
+    "properties": {
+     "ok": {
+      "type": "boolean"
+     },
+     "at": {
+      "type": "integer",
+      "description": "When this was measured, in milliseconds since 1970."
+     },
+     "uptime": {
+      "type": "integer",
+      "description": "Seconds since the bot started."
+     },
+     "ws": {
+      "type": "number",
+      "description": "Discord gateway ping in milliseconds."
+     },
+     "services": {
+      "type": "object",
+      "description": "gateway, database, cache, commands, music and dashboard.",
+      "additionalProperties": {
+       "$ref": "#/components/schemas/Service"
+      }
+     },
+     "shards": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "integer"
+        },
+        "ping": {
+         "type": "number"
+        },
+        "status": {
+         "type": "integer",
+         "description": "discord.js shard status; 0 is ready."
+        },
+        "guilds": {
+         "type": "integer"
+        },
+        "users": {
+         "type": "integer"
+        }
+       }
+      }
+     },
+     "servers": {
+      "type": "integer"
+     },
+     "users": {
+      "type": "integer"
+     },
+     "memory": {
+      "type": "number",
+      "description": "Memory in use, in megabytes."
+     },
+     "history": {
+      "type": "array",
+      "description": "Recent samples: [time in ms, gateway ping, database ms, cache ms]; -1 means no answer.",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      }
+     }
+    }
+   },
+   "Stats": {
+    "type": "object",
+    "required": [
+     "ok"
+    ],
+    "properties": {
+     "ok": {
+      "type": "boolean"
+     },
+     "servers": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "users": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Members across all servers (Discord's approximate counts)."
+     },
+     "commands": {
+      "type": "integer",
+      "description": "Commands and subcommands in the public list."
+     },
+     "shards": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "integer"
+        },
+        "servers": {
+         "type": "integer"
+        },
+        "users": {
+         "type": "integer"
+        },
+        "latency": {
+         "type": "number"
+        },
+        "ok": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "top": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        },
+        "icon": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Discord icon hash."
+        },
+        "banner": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Discord banner hash."
+        },
+        "members": {
+         "type": "integer"
+        },
+        "online": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "boosted": {
+         "type": "boolean"
+        },
+        "community": {
+         "type": "boolean"
+        },
+        "discoverable": {
+         "type": "boolean"
+        },
+        "join": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "format": "uri",
+         "description": "A link to join the server that the server made public itself (its own discord.gg address, its widget's invite, or its listing on rival's Discover page). Null when it has none."
+        }
+       }
+      }
+     },
+     "checkedAt": {
+      "type": "integer",
+      "description": "When Discord was asked, in milliseconds since 1970."
+     }
+    }
+   },
+   "Problem": {
+    "type": "object",
+    "required": [
+     "ok",
+     "error"
+    ],
+    "properties": {
+     "ok": {
+      "const": false
+     },
+     "error": {
+      "type": "string"
+     }
+    }
+   },
+   "AgentKey": {
+    "type": "object",
+    "required": [
+     "api_key",
+     "token_type",
+     "expires_at"
+    ],
+    "properties": {
+     "api_key": {
+      "type": "string",
+      "description": "Send as `Authorization: Bearer <api_key>`."
+     },
+     "token_type": {
+      "type": "string",
+      "const": "Bearer"
+     },
+     "agent_id": {
+      "type": "string"
+     },
+     "issued_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "expires_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "expires_in": {
+      "type": "integer",
+      "description": "Seconds until it expires."
+     },
+     "use": {
+      "type": "string"
+     },
+     "scope": {
+      "type": "string"
+     },
+     "rate_limit_per_minute": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "securitySchemes": {
+   "agentKey": {
+    "type": "http",
+    "scheme": "bearer",
+    "description": "An anonymous agent key from POST /agent/auth. Optional; raises the rate limit."
+   }
+  }
+ }
+}

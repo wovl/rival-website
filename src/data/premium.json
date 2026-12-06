@@ -1,0 +1,214 @@
+{
+ "plans": {
+  "monthly": {
+   "label": "Monthly",
+   "price": 699,
+   "interval": "month",
+   "slots": 1
+  },
+  "yearly": {
+   "label": "Yearly",
+   "price": 5999,
+   "interval": "year",
+   "slots": 1
+  },
+  "lifetime": {
+   "label": "Lifetime",
+   "price": 1500,
+   "interval": null,
+   "slots": 2,
+   "legacy": true
+  }
+ },
+ "sold": [
+  "monthly",
+  "yearly"
+ ],
+ "perks": [
+  {
+   "icon": "fa-coins",
+   "title": "Premium economy",
+   "text": "25% more coins from daily, work and crime, plus ,weekly (15,000 coins) and ,monthly (75,000 coins) payouts."
+  },
+  {
+   "icon": "fa-award",
+   "title": "Premium cards",
+   "text": "/generate wanted, trading-card and award: a wanted poster with a reward, a collectable card that is rarer the older the account, and a certificate for anything."
+  },
+  {
+   "icon": "fa-shield-halved",
+   "title": "Security check",
+   "text": "/pro audit scores your server out of 100 and lists what to tighten: admin bots, loose channels, powerful roles, 2FA."
+  },
+  {
+   "icon": "fa-chart-pie",
+   "title": "Application stats",
+   "text": ",apply stats shows how many apply, how many get in, how long they wait and who reviews the most."
+  },
+  {
+   "icon": "fa-box-archive",
+   "title": "Bigger limits",
+   "text": "25 server backups instead of 10, 500 tags instead of 200, 100 reminders at once instead of 25, 10 ping-on-join channels instead of 3, and 10 AI characters instead of 3."
+  },
+  {
+   "icon": "fa-file-export",
+   "title": "More exports",
+   "text": "/pro newaccounts and /pro boosters: members with new accounts, and everyone boosting, as spreadsheets."
+  },
+  {
+   "icon": "fa-table-columns",
+   "title": "Stats layouts",
+   "text": "Pick how /server stats looks: Compact, Avatars, a Podium for the top 3, Bars against the leader, Midnight with server totals, or a Light card."
+  },
+  {
+   "icon": "fa-image",
+   "title": "Your own welcome cards",
+   "text": "Your colour and your background picture on welcome, goodbye and boost cards."
+  },
+  {
+   "icon": "fa-paper-plane",
+   "title": "Telegram extras",
+   "text": "Bubble colours, the phone keyboard and a typed draft on fake Telegram chats."
+  },
+  {
+   "icon": "fa-forward-fast",
+   "title": "Faster auto-posting",
+   "text": "Ten pfp and banner channels each instead of two, posting as often as every minute instead of every ten."
+  },
+  {
+   "icon": "fa-mobile-screen",
+   "title": "Realistic generators",
+   "text": "Every /generate image gets a Realism menu: iPhone or Android status bar with your clock and battery, phone resolution, screenshot compression."
+  },
+  {
+   "icon": "fa-chart-line",
+   "title": "Deeper server stats",
+   "text": ",server members adds 90-day and yearly trends, retention, peak join hours and the next milestone; ,server growth becomes a 30-day chart; ,server joins shows the whole week with account ages."
+  },
+  {
+   "icon": "fa-id-card",
+   "title": "Deep user lookups",
+   "text": "/discord user gets a Deep look: server tag, avatar decoration, nameplate, name style, name history and their activity here."
+  },
+  {
+   "icon": "fa-memory",
+   "title": "Smarter AI",
+   "text": "Three times the conversation memory (kept 3 hours), answers about twice as long, and catch-ups of up to 500 messages."
+  },
+  {
+   "icon": "fa-brain",
+   "title": "Premium AI models",
+   "text": "Claude Sonnet 5.5, GPT-6, Gemini 4 and the other top models in /ai models."
+  },
+  {
+   "icon": "fa-link",
+   "title": "15 more biolink sites",
+   "text": "/bio link looks up feds.lol, miwa.lol, slat.cc, Carrd, Lnk.Bio, AllMyLinks and more, or any biolink you paste."
+  },
+  {
+   "icon": "fa-pen-ruler",
+   "title": "Embed builder tools",
+   "text": "Import JSON from Discohook, send embeds under any name and avatar, and have AI write them."
+  },
+  {
+   "icon": "fa-clock-rotate-left",
+   "title": "Longer activity history",
+   "text": ",activity looks back 90 days and 6 months, and backfill reads up to 180 days."
+  },
+  {
+   "icon": "fa-gauge",
+   "title": "More live counters",
+   "text": "20 counter channels instead of 10, plus messages today, joins this week, leaves today and emojis."
+  },
+  {
+   "icon": "fa-heart-pulse",
+   "title": "Server health",
+   "text": ",server info adds emoji and sticker slots, boost progress, online and bot share, new accounts and safety settings."
+  },
+  {
+   "icon": "fa-wand-magic-sparkles",
+   "title": "3× AI",
+   "text": "Three times the daily AI questions and images: 120 a day instead of 40. A premium server's AI characters reply three times as often too: 600 a day instead of 200."
+  },
+  {
+   "icon": "fa-server",
+   "title": "Premium servers",
+   "text": "Switch premium on for a server you manage, and move it whenever you like."
+  },
+  {
+   "icon": "fa-comment-dots",
+   "title": "5× autoresponders",
+   "text": "Up to 250 autoresponders per server instead of 50."
+  },
+  {
+   "icon": "fa-filter",
+   "title": "5× blocked words",
+   "text": "Up to 1,500 automod blocked words and phrases instead of 300."
+  },
+  {
+   "icon": "fa-user-clock",
+   "title": "New account filter",
+   "text": "Automod removes messages from accounts younger than the age you pick."
+  },
+  {
+   "icon": "fa-face-grin-squint",
+   "title": "Emoji spam filter",
+   "text": "Automod removes messages with more emojis than you allow."
+  },
+  {
+   "icon": "fa-align-justify",
+   "title": "Wall of text filter",
+   "text": "Automod removes messages with more lines than you allow."
+  },
+  {
+   "icon": "fa-globe",
+   "title": "Bigger website downloads",
+   "text": "/website download saves up to 150 pages and 160 MB instead of 25 pages."
+  },
+  {
+   "icon": "fa-toolbox",
+   "title": "Full exports",
+   "text": "/pro adds the sticker pack, transcripts up to 2,000 messages instead of 100, and member lists past 500 rows."
+  },
+  {
+   "icon": "fa-palette",
+   "title": "Dashboard themes",
+   "text": "Twelve colour themes for the dashboard, or a gradient of your own two colours. Anyone can try them on."
+  },
+  {
+   "icon": "fa-crown",
+   "title": "Premium badge",
+   "text": "A premium badge on the dashboard and in ,premium, and our thanks for keeping rival running."
+  }
+ ],
+ "limits": {
+  "autoresponders": {
+   "free": 50,
+   "premium": 250
+  },
+  "automodWords": {
+   "free": 300,
+   "premium": 1500
+  },
+  "backups": {
+   "free": 10,
+   "premium": 25
+  },
+  "tags": {
+   "free": 200,
+   "premium": 500
+  },
+  "reminders": {
+   "free": 25,
+   "premium": 100
+  },
+  "joinPingChannels": {
+   "free": 3,
+   "premium": 10
+  },
+  "aiCharacters": {
+   "free": 3,
+   "premium": 10
+  }
+ }
+}
